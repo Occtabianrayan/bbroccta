@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BBR OCCTA — Construction & Consultation | Abidjan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,600&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --noir: #0A0A0A;
+  --noir2: #111111;
+  --noir3: #1A1A1A;
+  --or: #C9A227;
+  --or-clair: #E8C97A;
+  --or-pale: #F5EDD0;
+  --beige: #F4F0E8;
+  --blanc: #FAFAF8;
+  --gris1: #888;
+  --gris2: #555;
+  --gris3: #333;
+  --rouge: #C0392B;
+  --vert: #27AE60;
+  --font-titre: 'Cormorant Garamond', Georgia, serif;
+  --font-corps: 'Barlow', sans-serif;
+  --font-cond: 'Barlow Condensed', sans-serif;
+  --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-corps);
+  background:var(--noir);
+  color:var(--blanc);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CURSEUR CUSTOM ── */
+.cursor{position:fixed;width:10px;height:10px;background:var(--or);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s;}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--or);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform 0.18s, width 0.3s, height 0.3s, opacity 0.3s;opacity:0.5;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 60px;
+  height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:var(--transition);
+}
+nav.scrolled{background:rgba(10,10,10,0.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,162,39,0.2);}
+.nav-logo{display:flex;flex-direction:column;line-height:1;}
+.nav-logo .nm{font-family:var(--font-cond);font-size:22px;font-weight:700;letter-spacing:4px;color:var(--blanc);}
+.nav-logo .sl{font-size:8px;letter-spacing:3px;color:var(--or);text-transform:uppercase;font-weight:400;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{
+  font-family:var(--font-cond);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;
+  color:rgba(255,255,255,0.7);text-decoration:none;position:relative;transition:var(--transition);
+  padding-bottom:4px;
+}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--or);transition:var(--transition);}
+.nav-links a:hover{color:var(--or);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{
+  background:var(--or);color:var(--noir);
+  font-family:var(--font-cond);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;
+  padding:10px 24px;text-decoration:none;
+  transition:var(--transition);
+  clip-path:polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+.nav-cta:hover{background:var(--or-clair);transform:translateY(-1px);}
+.menu-btn{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.menu-btn span{width:28px;height:2px;background:var(--or);transition:var(--transition);}
+
+/* ── HERO ── */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(135deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.7) 50%, rgba(10,10,10,0.9) 100%),
+    url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1920&q=80') center/cover no-repeat;
+}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(201,162,39,0.03) 80px,rgba(201,162,39,0.03) 81px),
+             repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(201,162,39,0.03) 80px,rgba(201,162,39,0.03) 81px);
+}
+.hero-content{position:relative;z-index:2;padding:0 60px;max-width:900px;}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:var(--font-cond);font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--or);
+  margin-bottom:28px;
+  opacity:0;animation:fadeUp 0.8s 0.3s forwards;
+}
+.hero-tag::before{content:'';width:40px;height:1px;background:var(--or);}
+.hero-h1{
+  font-family:var(--font-titre);font-size:clamp(52px,8vw,110px);font-weight:300;line-height:1;
+  color:var(--blanc);letter-spacing:-2px;
+  opacity:0;animation:fadeUp 0.9s 0.5s forwards;
+}
+.hero-h1 em{font-style:italic;color:var(--or);}
+.hero-sub{
+  font-size:16px;font-weight:300;color:rgba(255,255,255,0.6);
+  margin-top:28px;line-height:1.7;max-width:520px;
+  opacity:0;animation:fadeUp 0.9s 0.7s forwards;
+}
+.hero-btns{
+  display:flex;gap:16px;margin-top:44px;
+  opacity:0;animation:fadeUp 0.9s 0.9s forwards;
+}
+.btn-or{
+  background:var(--or);color:var(--noir);
+  font-family:var(--font-cond);font-size:12px;letter-spacing:2px;font-weight:700;text-transform:uppercase;
+  padding:16px 36px;text-decoration:none;display:inline-block;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  transition:var(--transition);
+}
+.btn-or:hover{background:var(--or-clair);transform:translateY(-2px);}
+.btn-ghost{
+  border:1px solid rgba(201,162,39,0.5);color:var(--or);
+  font-family:var(--font-cond);font-size:12px;letter-spacing:2px;font-weight:600;text-transform:uppercase;
+  padding:16px 36px;text-decoration:none;display:inline-block;
+  transition:var(--transition);
+}
+.btn-ghost:hover{border-color:var(--or);background:rgba(201,162,39,0.08);}
+
+.hero-stats{
+  position:absolute;bottom:60px;right:60px;z-index:2;
+  display:flex;gap:0;
+  opacity:0;animation:fadeUp 0.9s 1.1s forwards;
+}
+.h-stat{
+  padding:24px 32px;background:rgba(10,10,10,0.8);backdrop-filter:blur(12px);
+  border-top:2px solid var(--or);
+  text-align:center;
+  border-right:1px solid rgba(255,255,255,0.05);
+}
+.h-stat:last-child{border-right:none;}
+.h-stat .v{font-family:var(--font-titre);font-size:38px;color:var(--or);line-height:1;}
+.h-stat .l{font-family:var(--font-cond);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gris1);margin-top:4px;}
+
+/* ── SCROLL INDICATOR ── */
+.scroll-ind{
+  position:absolute;bottom:30px;left:60px;z-index:2;
+  display:flex;align-items:center;gap:14px;
+  font-family:var(--font-cond);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gris1);
+  opacity:0;animation:fadeUp 0.9s 1.3s forwards;
+}
+.scroll-line{width:40px;height:1px;background:linear-gradient(90deg,var(--or),transparent);animation:expand 2s infinite;}
+@keyframes expand{0%,100%{width:20px}50%{width:50px}}
+
+/* ── SECTIONS COMMUNES ── */
+section{padding:100px 60px;}
+.sec-tag{
+  font-family:var(--font-cond);font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--or);display:flex;align-items:center;gap:14px;margin-bottom:16px;
+}
+.sec-tag::before{content:'';width:30px;height:1px;background:var(--or);}
+.sec-titre{
+  font-family:var(--font-titre);font-size:clamp(36px,5vw,62px);font-weight:300;
+  color:var(--blanc);letter-spacing:-1px;line-height:1.1;
+}
+.sec-titre em{color:var(--or);font-style:italic;}
+.sec-sous{
+  font-size:14px;font-weight:300;color:var(--gris1);line-height:1.8;
+  max-width:520px;margin-top:16px;
+}
+
+/* ── À PROPOS ── */
+#apropos{background:var(--noir2);position:relative;overflow:hidden;}
+#apropos::before{
+  content:'BBR';position:absolute;right:-40px;top:50%;transform:translateY(-50%);
+  font-family:var(--font-titre);font-size:280px;font-weight:700;
+  color:rgba(201,162,39,0.04);line-height:1;pointer-events:none;
+}
+.apropos-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:60px;}
+.ap-img{position:relative;}
+.ap-img img{width:100%;height:480px;object-fit:cover;filter:grayscale(20%);}
+.ap-img::before{
+  content:'';position:absolute;top:-16px;left:-16px;right:16px;bottom:16px;
+  border:1px solid var(--or);z-index:0;
+}
+.ap-img img{position:relative;z-index:1;}
+.ap-badge{
+  position:absolute;bottom:-24px;right:-24px;z-index:2;
+  background:var(--or);padding:28px;text-align:center;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+}
+.ap-badge .n{font-family:var(--font-titre);font-size:46px;color:var(--noir);font-weight:700;line-height:1;}
+.ap-badge .t{font-family:var(--font-cond);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--noir);opacity:0.7;}
+.ap-text{padding-left:20px;}
+.ap-text p{font-size:15px;font-weight:300;line-height:1.9;color:rgba(255,255,255,0.7);margin-bottom:20px;}
+.valeurs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;}
+.valeur{
+  padding:20px;border:1px solid rgba(201,162,39,0.15);
+  background:rgba(201,162,39,0.03);
+  transition:var(--transition);
+}
+.valeur:hover{border-color:var(--or);background:rgba(201,162,39,0.07);}
+.valeur .ico{font-size:22px;margin-bottom:8px;}
+.valeur h4{font-family:var(--font-cond);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--or);margin-bottom:4px;}
+.valeur p{font-size:12px;color:var(--gris1);line-height:1.6;}
+
+/* ── SERVICES ── */
+#services{background:var(--noir);}
+.services-intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.svc-card{
+  background:var(--noir3);padding:40px 32px;
+  border-top:3px solid transparent;
+  transition:var(--transition);position:relative;overflow:hidden;
+}
+.svc-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,162,39,0.06),transparent);
+  opacity:0;transition:var(--transition);
+}
+.svc-card:hover{border-top-color:var(--or);transform:translateY(-4px);}
+.svc-card:hover::after{opacity:1;}
+.svc-num{
+  font-family:var(--font-titre);font-size:64px;font-weight:700;
+  color:rgba(201,162,39,0.1);line-height:1;margin-bottom:20px;
+}
+.svc-card h3{
+  font-family:var(--font-cond);font-size:18px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--blanc);margin-bottom:16px;
+}
+.svc-card p{font-size:13px;font-weight:300;color:var(--gris1);line-height:1.8;margin-bottom:24px;}
+.svc-list{list-style:none;}
+.svc-list li{
+  font-size:12px;color:rgba(255,255,255,0.5);padding:6px 0;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  display:flex;align-items:center;gap:10px;
+}
+.svc-list li::before{content:'▸';color:var(--or);font-size:10px;flex-shrink:0;}
+.svc-price{
+  margin-top:24px;padding-top:20px;border-top:1px solid rgba(201,162,39,0.2);
+  font-family:var(--font-cond);font-size:11px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--or);
+}
+
+/* ── MATÉRIAUX ── */
+#materiaux{background:var(--noir2);}
+.mat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:60px;}
+.mat-card{
+  background:var(--noir3);overflow:hidden;position:relative;
+  transition:var(--transition);
+  border:1px solid rgba(255,255,255,0.05);
+}
+.mat-card:hover{border-color:rgba(201,162,39,0.3);transform:translateY(-3px);}
+.mat-img{
+  height:160px;overflow:hidden;position:relative;
+}
+.mat-img-placeholder{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:40px;
+  background:linear-gradient(135deg,var(--noir3),#222);
+}
+.mat-badge{
+  position:absolute;top:12px;right:12px;
+  background:var(--or);color:var(--noir);
+  font-family:var(--font-cond);font-size:9px;letter-spacing:1.5px;font-weight:700;
+  padding:4px 10px;text-transform:uppercase;
+}
+.mat-info{padding:20px;}
+.mat-info h4{font-family:var(--font-cond);font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:var(--blanc);margin-bottom:6px;}
+.mat-info .cat{font-size:11px;color:var(--or);margin-bottom:10px;font-weight:500;}
+.mat-info p{font-size:12px;color:var(--gris1);line-height:1.6;margin-bottom:12px;}
+.mat-prix{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:12px;border-top:1px solid rgba(255,255,255,0.06);
+}
+.mat-prix .prix{font-family:var(--font-titre);font-size:20px;color:var(--or);}
+.mat-prix .unite{font-size:10px;color:var(--gris1);}
+.btn-petit{
+  font-family:var(--font-cond);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  background:var(--or);color:var(--noir);padding:7px 14px;border:none;cursor:pointer;
+  font-weight:700;transition:var(--transition);
+}
+.btn-petit:hover{background:var(--or-clair);}
+
+/* ── DEVIS ── */
+#devis{background:var(--noir);position:relative;}
+#devis::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 80% 50%,rgba(201,162,39,0.07) 0%,transparent 60%);
+}
+.devis-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start;position:relative;}
+.devis-info{}
+.devis-info .d-item{
+  display:flex;gap:20px;padding:24px 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.d-ico{
+  width:44px;height:44px;background:rgba(201,162,39,0.1);
+  border:1px solid rgba(201,162,39,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.d-text h4{font-family:var(--font-cond);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--blanc);margin-bottom:4px;}
+.d-text p{font-size:12px;color:var(--gris1);line-height:1.6;}
+.form-devis{
+  background:var(--noir3);padding:44px;
+  border:1px solid rgba(201,162,39,0.15);
+}
+.form-devis h3{
+  font-family:var(--font-titre);font-size:28px;color:var(--blanc);margin-bottom:6px;
+}
+.form-devis .sous{font-size:12px;color:var(--or);letter-spacing:2px;text-transform:uppercase;margin-bottom:32px;font-family:var(--font-cond);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-grp{margin-bottom:16px;position:relative;}
+.form-grp label{
+  display:block;font-family:var(--font-cond);font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--or);margin-bottom:8px;
+}
+.form-grp input,.form-grp select,.form-grp textarea{
+  width:100%;background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  color:var(--blanc);font-family:var(--font-corps);font-size:13px;
+  padding:13px 16px;outline:none;transition:var(--transition);
+  appearance:none;
+}
+.form-grp input:focus,.form-grp select:focus,.form-grp textarea:focus{
+  border-color:var(--or);background:rgba(201,162,39,0.04);
+}
+.form-grp select option{background:var(--noir2);color:var(--blanc);}
+.form-grp textarea{resize:vertical;min-height:90px;}
+.total-devis{
+  background:rgba(201,162,39,0.08);border:1px solid rgba(201,162,39,0.2);
+  padding:16px 20px;margin:16px 0;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.total-devis span{font-family:var(--font-cond);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--or);}
+.total-devis strong{font-family:var(--font-titre);font-size:28px;color:var(--or);}
+#btn-devis{
+  width:100%;background:var(--or);color:var(--noir);
+  font-family:var(--font-cond);font-size:13px;letter-spacing:3px;font-weight:700;text-transform:uppercase;
+  padding:18px;border:none;cursor:pointer;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  transition:var(--transition);margin-top:8px;
+}
+#btn-devis:hover{background:var(--or-clair);transform:translateY(-2px);}
+
+/* ── RÉALISATIONS ── */
+#realisations{background:var(--noir2);overflow:hidden;}
+.real-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:4px;margin-top:60px;}
+.real-item{position:relative;overflow:hidden;height:240px;}
+.real-item.grand{grid-row:span 2;height:auto;}
+.real-bg{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:60px;
+  transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.real-item:hover .real-bg{transform:scale(1.06);}
+.real-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,10,10,0.95) 0%,transparent 60%);
+  opacity:0;transition:var(--transition);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:24px;
+}
+.real-item:hover .real-overlay{opacity:1;}
+.real-overlay h4{font-family:var(--font-cond);font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--blanc);}
+.real-overlay span{font-size:11px;color:var(--or);}
+
+/* ── POURQUOI NOUS ── */
+#pourquoi{background:var(--noir);}
+.pq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:60px;}
+.pq-card{
+  padding:40px 28px;background:var(--noir3);text-align:center;
+  border-bottom:3px solid transparent;transition:var(--transition);
+}
+.pq-card:hover{border-bottom-color:var(--or);background:rgba(201,162,39,0.04);}
+.pq-ico{font-size:36px;margin-bottom:16px;display:block;}
+.pq-card h3{font-family:var(--font-cond);font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--blanc);margin-bottom:12px;}
+.pq-card p{font-size:12px;color:var(--gris1);line-height:1.7;}
+
+/* ── CONTACT ── */
+#contact{background:var(--noir2);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:60px;}
+.contact-info .ci-item{display:flex;gap:20px;margin-bottom:28px;}
+.ci-icon{
+  width:48px;height:48px;
+  border:1px solid rgba(201,162,39,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;color:var(--or);flex-shrink:0;
+}
+.ci-text h4{font-family:var(--font-cond);font-size:11px;letter-spacing:2px;color:var(--or);text-transform:uppercase;margin-bottom:4px;}
+.ci-text p{font-size:13px;color:var(--gris1);}
+.map-placeholder{
+  margin-top:24px;background:var(--noir3);
+  border:1px solid rgba(201,162,39,0.15);
+  height:220px;display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:var(--gris1);flex-direction:column;gap:8px;
+}
+.form-contact{}
+.form-contact h3{font-family:var(--font-titre);font-size:32px;margin-bottom:4px;}
+.form-contact .sous{font-family:var(--font-cond);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--or);margin-bottom:28px;}
+
+/* ── FOOTER ── */
+footer{background:var(--noir);border-top:1px solid rgba(201,162,39,0.1);padding:60px 60px 30px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.footer-logo .nm{font-family:var(--font-cond);font-size:26px;letter-spacing:5px;font-weight:700;color:var(--blanc);}
+.footer-logo .sl{font-family:var(--font-cond);font-size:9px;letter-spacing:3px;color:var(--or);text-transform:uppercase;}
+.footer-logo p{font-size:12px;color:var(--gris1);line-height:1.8;margin-top:16px;max-width:260px;}
+.footer-col h4{font-family:var(--font-cond);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--or);margin-bottom:16px;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:8px;}
+.footer-col ul li a{font-size:12px;color:var(--gris1);text-decoration:none;transition:var(--transition);}
+.footer-col ul li a:hover{color:var(--or);}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.05);
+  padding-top:24px;display:flex;justify-content:space-between;align-items:center;
+}
+.footer-bottom p{font-size:11px;color:var(--gris1);}
+.footer-bottom .or{color:var(--or);}
+
+/* ── AGENT IA ── */
+#ia-widget{
+  position:fixed;bottom:28px;right:28px;z-index:2000;
+}
+.ia-btn{
+  width:62px;height:62px;
+  background:var(--or);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:0 8px 32px rgba(201,162,39,0.4);
+  border:none;font-size:26px;transition:var(--transition);
+  position:relative;z-index:2;
+}
+.ia-btn:hover{transform:scale(1.08);box-shadow:0 12px 40px rgba(201,162,39,0.5);}
+.ia-pulse{
+  position:absolute;inset:-6px;border-radius:50%;
+  border:2px solid var(--or);opacity:0.4;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%{transform:scale(1);opacity:0.4}100%{transform:scale(1.6);opacity:0}}
+.ia-notif{
+  position:absolute;top:-6px;right:-4px;
+  width:20px;height:20px;background:var(--rouge);border-radius:50%;
+  font-size:11px;font-weight:700;color:white;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--noir);
+}
+.ia-window{
+  position:absolute;bottom:76px;right:0;
+  width:370px;background:var(--noir2);
+  border:1px solid rgba(201,162,39,0.25);
+  box-shadow:0 24px 80px rgba(0,0,0,0.7);
+  display:none;flex-direction:column;
+  border-radius:2px;overflow:hidden;
+  max-height:520px;
+}
+.ia-window.open{display:flex;}
+.ia-header{
+  background:var(--noir3);padding:16px 20px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:2px solid var(--or);
+}
+.ia-header .ia-info{display:flex;align-items:center;gap:12px;}
+.ia-avatar{
+  width:38px;height:38px;background:var(--or);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:700;color:var(--noir);font-family:var(--font-cond);
+}
+.ia-header .ia-name{font-family:var(--font-cond);font-size:13px;letter-spacing:1.5px;font-weight:700;color:var(--blanc);}
+.ia-header .ia-status{font-size:10px;color:var(--vert);display:flex;align-items:center;gap:4px;}
+.ia-header .ia-status::before{content:'';width:6px;height:6px;background:var(--vert);border-radius:50%;}
+.ia-close{background:none;border:none;color:var(--gris1);cursor:pointer;font-size:18px;transition:var(--transition);}
+.ia-close:hover{color:var(--or);}
+.ia-messages{
+  flex:1;overflow-y:auto;padding:20px;
+  display:flex;flex-direction:column;gap:14px;
+  max-height:320px;
+}
+.ia-messages::-webkit-scrollbar{width:3px;}
+.ia-messages::-webkit-scrollbar-track{background:transparent;}
+.ia-messages::-webkit-scrollbar-thumb{background:var(--or);border-radius:2px;}
+.msg{max-width:88%;animation:msgIn 0.3s ease;}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg.bot{align-self:flex-start;}
+.msg.user{align-self:flex-end;}
+.msg-bubble{
+  padding:11px 16px;font-size:12.5px;line-height:1.6;border-radius:1px;
+}
+.msg.bot .msg-bubble{background:var(--noir3);color:rgba(255,255,255,0.85);border-left:2px solid var(--or);}
+.msg.user .msg-bubble{background:var(--or);color:var(--noir);font-weight:500;}
+.msg-time{font-size:9px;color:var(--gris1);margin-top:4px;
+  text-align:right;}
+.msg.bot .msg-time{text-align:left;}
+.ia-typing{align-self:flex-start;padding:12px 16px;background:var(--noir3);border-left:2px solid var(--or);}
+.ia-typing span{display:inline-block;width:6px;height:6px;background:var(--or);border-radius:50%;margin:0 2px;animation:typing 1.4s infinite;}
+.ia-typing span:nth-child(2){animation-delay:0.2s;}
+.ia-typing span:nth-child(3){animation-delay:0.4s;}
+@keyframes typing{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.ia-suggestions{
+  padding:10px 16px;display:flex;gap:6px;flex-wrap:wrap;
+  border-top:1px solid rgba(255,255,255,0.05);background:rgba(0,0,0,0.2);
+}
+.ia-sug{
+  font-size:10px;font-family:var(--font-cond);letter-spacing:1px;
+  border:1px solid rgba(201,162,39,0.3);color:var(--or);
+  padding:5px 10px;cursor:pointer;transition:var(--transition);
+  background:none;text-transform:uppercase;
+}
+.ia-sug:hover{background:var(--or);color:var(--noir);}
+.ia-input-area{
+  padding:14px 16px;border-top:1px solid rgba(255,255,255,0.06);
+  display:flex;gap:10px;
+}
+.ia-input{
+  flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  color:var(--blanc);padding:10px 14px;font-size:12.5px;font-family:var(--font-corps);
+  outline:none;transition:var(--transition);
+}
+.ia-input:focus{border-color:var(--or);}
+.ia-send{
+  background:var(--or);border:none;cursor:pointer;
+  padding:10px 16px;font-size:14px;
+  transition:var(--transition);color:var(--noir);
+}
+.ia-send:hover{background:var(--or-clair);}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:110px;right:28px;z-index:3000;
+  background:var(--noir3);border-left:3px solid var(--vert);
+  padding:14px 20px;font-size:12px;color:var(--blanc);
+  box-shadow:0 8px 32px rgba(0,0,0,0.5);
+  transform:translateX(120%);transition:transform 0.4s;
+  max-width:300px;
+}
+.toast.show{transform:translateX(0);}
+
+/* ── MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:5000;
+  display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--noir2);border:1px solid rgba(201,162,39,0.25);
+  padding:44px;max-width:500px;width:90%;position:relative;
+}
+.modal h3{font-family:var(--font-titre);font-size:28px;margin-bottom:8px;}
+.modal .sous{font-family:var(--font-cond);font-size:10px;letter-spacing:2px;color:var(--or);text-transform:uppercase;margin-bottom:24px;}
+.modal p{font-size:13px;color:var(--gris1);line-height:1.8;margin-bottom:16px;}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  background:none;border:none;color:var(--gris1);font-size:22px;cursor:pointer;
+  transition:var(--transition);
+}
+.modal-close:hover{color:var(--or);}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  nav{padding:0 20px;}
+  .nav-links,.nav-cta{display:none;}
+  .menu-btn{display:flex;}
+  section{padding:70px 24px;}
+  .hero-content{padding:0 24px;}
+  .hero-h1{font-size:44px;}
+  .hero-stats{display:none;}
+  .scroll-ind{left:24px;}
+  .apropos-grid,.devis-grid,.contact-grid{grid-template-columns:1fr;}
+  .services-grid{grid-template-columns:1fr;}
+  .mat-grid{grid-template-columns:1fr 1fr;}
+  .pq-grid{grid-template-columns:1fr 1fr;}
+  .real-grid{grid-template-columns:1fr 1fr;}
+  .real-item.grand{grid-row:span 1;height:240px;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .services-intro{flex-direction:column;gap:20px;}
+  .ia-window{width:calc(100vw - 40px);right:-4px;}
+  footer{padding:40px 24px 20px;}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSEUR -->
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="cur-ring"></div>
+
+<!-- ══ NAVIGATION ══ -->
+<nav id="nav">
+  <div class="nav-logo">
+    <span class="nm">BBR OCCTA</span>
+    <span class="sl">Construire · Conseiller · Accompagner</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#materiaux">Matériaux</a></li>
+    <li><a href="#devis">Devis</a></li>
+    <li><a href="#realisations">Réalisations</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#devis" class="nav-cta">Devis Gratuit</a>
+  <div class="menu-btn" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Construction Premium · Abidjan, Côte d'Ivoire</div>
+    <h1 class="hero-h1">Bâtissons<br><em>l'Avenir</em><br>Ensemble</h1>
+    <p class="hero-sub">BBR OCCTA est votre partenaire de confiance pour tous vos projets de construction, consultation BTP et approvisionnement en matériaux en Afrique de l'Ouest.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-or">Nos Services</a>
+      <a href="#devis" class="btn-ghost">Demander un Devis</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="h-stat"><div class="v">6,5%</div><div class="l">Croissance BTP CI</div></div>
+    <div class="h-stat"><div class="v">800K</div><div class="l">Déficit logements</div></div>
+    <div class="h-stat"><div class="v">100%</div><div class="l">Qualité garantie</div></div>
+  </div>
+  <div class="scroll-ind"><div class="scroll-line"></div>Défiler</div>
+</section>
+
+<!-- ══ À PROPOS ══ -->
+<section id="apropos">
+  <div class="apropos-grid">
+    <div class="ap-img reveal">
+      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80" alt="BBR OCCTA Construction">
+      <div class="ap-badge">
+        <div class="n">2024</div>
+        <div class="t">Fondée à Abidjan</div>
+      </div>
+    </div>
+    <div class="ap-text reveal reveal-delay-2">
+      <div class="sec-tag">Notre identité</div>
+      <h2 class="sec-titre">Expert en <em>Construction</em> & Consultation</h2>
+      <p style="margin-top:24px;font-size:15px;font-weight:300;color:rgba(255,255,255,0.7);line-height:1.9;">
+        BBR OCCTA est une société ivoirienne spécialisée dans la construction, la consultation BTP et la fourniture de matériaux de qualité. Nous accompagnons particuliers, entreprises et investisseurs dans la réalisation de leurs projets.
+      </p>
+      <p style="font-size:15px;font-weight:300;color:rgba(255,255,255,0.7);line-height:1.9;margin-bottom:28px;">
+        Notre approche combine expertise technique, rigueur professionnelle et connaissance approfondie du marché ivoirien — pour des projets livrés dans les délais, dans le budget, et avec la qualité que vous méritez.
+      </p>
+      <div class="valeurs">
+        <div class="valeur"><div class="ico">🏆</div><h4>Excellence</h4><p>Qualité irréprochable sur chaque chantier</p></div>
+        <div class="valeur"><div class="ico">🤝</div><h4>Intégrité</h4><p>Transparence totale avec nos clients</p></div>
+        <div class="valeur"><div class="ico">💡</div><h4>Innovation</h4><p>Solutions modernes et durables</p></div>
+        <div class="valeur"><div class="ico">🎯</div><h4>Engagement</h4><p>Votre réussite est notre priorité</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <div class="services-intro reveal">
+    <div>
+      <div class="sec-tag">Ce que nous faisons</div>
+      <h2 class="sec-titre">Nos <em>Services</em></h2>
+    </div>
+    <p class="sec-sous">Des solutions complètes pour tous vos besoins en construction et consultation BTP à Abidjan et dans toute la Côte d'Ivoire.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <div class="svc-num">01</div>
+      <h3>Construction</h3>
+      <p>Réalisation complète de vos projets de bâtiment, de la fondation à la finition, avec des matériaux de qualité et des artisans qualifiés.</p>
+      <ul class="svc-list">
+        <li>Immeubles résidentiels (R+3 à R+15)</li>
+        <li>Villas & maisons individuelles</li>
+        <li>Bureaux & locaux commerciaux</li>
+        <li>Infrastructures & aménagements</li>
+        <li>Réhabilitation & rénovation</li>
+      </ul>
+      <div class="svc-price">À partir de 15 000 000 FCFA</div>
+    </div>
+    <div class="svc-card reveal reveal-delay-1">
+      <div class="svc-num">02</div>
+      <h3>Consultation BTP</h3>
+      <p>Expertise technique et conseil stratégique pour optimiser vos projets, réduire les coûts et garantir la conformité réglementaire.</p>
+      <ul class="svc-list">
+        <li>Études de faisabilité</li>
+        <li>Maîtrise d'œuvre & supervision</li>
+        <li>Audit technique de bâtiments</li>
+        <li>Assistance à maîtrise d'ouvrage</li>
+        <li>Expertise & contre-expertise</li>
+      </ul>
+      <div class="svc-price">À partir de 500 000 FCFA</div>
+    </div>
+    <div class="svc-card reveal reveal-delay-2">
+      <div class="svc-num">03</div>
+      <h3>Fourniture Matériaux</h3>
+      <p>Approvisionnement en matériaux de construction de qualité, à prix compétitifs, avec livraison sur chantier à Abidjan et environs.</p>
+      <ul class="svc-list">
+        <li>Ciment, sable, gravier</li>
+        <li>Fers à béton & treillis soudé</li>
+        <li>Briques & parpaings</li>
+        <li>Carrelage & revêtements</li>
+        <li>Peinture & enduits</li>
+      </ul>
+      <div class="svc-price">Sur devis — livraison 24h</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MATÉRIAUX ══ -->
+<section id="materiaux">
+  <div class="reveal">
+    <div class="sec-tag">Boutique en ligne</div>
+    <h2 class="sec-titre">Nos <em>Matériaux</em> & Tarifs</h2>
+    <p class="sec-sous">Prix en FCFA TTC · Livraison Abidjan & grand Abidjan · Minimum de commande 50 000 FCFA</p>
+  </div>
+  <div class="mat-grid">
+    <!-- 8 matériaux -->
+    <div class="mat-card reveal">
+      <div class="mat-img"><div class="mat-img-placeholder">🏗️</div></div>
+      <div class="mat-badge">En stock</div>
+      <div class="mat-info">
+        <h4>Ciment Portland</h4>
+        <div class="cat">Gros Œuvre</div>
+        <p>Ciment CPA 325 & 425 — qualité certifiée, idéal pour fondations, dalles et enduits.</p>
+        <div class="mat-prix">
+          <div><div class="prix">7 500 FCFA</div><div class="unite">/ sac 50kg</div></div>
+          <button class="btn-petit" onclick="addToDevis('Ciment Portland 50kg','7500')">+ Devis</button>
+        </div>
+      </div>
+    </div>
+    <div class="mat-card reveal reveal-delay-1">
+      <div class="mat-img"><div class="mat-img-placeholder">🔩</div></div>
+      <div class="mat-badge">En stock</div>
+      <div class="mat-info">
+        <h4>Fer à Béton HA</h4>
+        <div class="cat">Structure</div>
+        <p>Ronds à béton haute adhérence — Ø8 à Ø32 mm. Conforme aux normes NF EN 10080.</p>
+        <div class="mat-prix">
+          <div><div class="prix">35 000 FCFA</div><div class="unite">/ barre 12m</div></div>
+          <button class="btn-petit" onclick="addToDevis('Fer à Béton HA','35000')">+ Devis</button>
+        </div>
+      </div>
+    </div>
+    <div class="mat-card reveal reveal-delay-2">
+      <div class="mat-img"><div class="mat-img-placeholder">🧱</div></div>
+      <div class="mat-badge">En stock</div>
+      <div class="mat-info">
+        <h4>Parpaings Standard</h4>
+        <div class="cat">Maçonnerie</div>
+        <p>Parpaings creux 15×20×40 cm — résistance 4 MPa. Production locale certifiée.</p>
+        <div class="mat-prix">
+          <div><div class="prix">350 FCFA</div><div class="unite">/ unité</div></div>
+          <button class="btn-petit" onclick="addToDevis('Parpaings Standard','350')">+ Devis</button>
+        </div>
+      </div>
+    </div>
+    <div class="mat-card reveal reveal-delay-3">
+      <div class="mat-img"><div class="mat-img-placeholder">⬜</div></div>
+      <div class="mat-badge">En stock</div>
+      <div class="mat-info">
+        <h4>Carrelage Sol 60×60</h4>
+        <div class="cat">Finition</div>
+        <p>Carrelage grès cérame rectifié, antidérapant R10 — disponible en plusieurs coloris.</p>
+        <div class="mat-prix">
+          <div><div class="prix">18 000 FCFA</div><div class="unite">/ m²</div></div>
+          <button class="btn-petit" onclick="addToDevis('Carrelage 60x60','18000')">+ Devis</button>
+        </div>
+      </div>
+    </div>
+    <div class="mat-card reveal">
+      <div class="mat-img"><div class="mat-img-placeholder">🪨</div></div>
+      <div class="mat-badge">En stock</div>
+      <div class="mat-info">
+        <h4>Gravier Concassé</h4>
+        <div class="cat">Gros Œuvre</div>
+        <p>Granulats 10/20 mm — idéal pour béton structurel et voiries. Livraison en camion.</p>
+        <div class="mat-prix">
+          <div><div class="prix">85 000 FCFA</div><div class="unite">/ m³</div></div>
+          <button class="btn-petit" onclick="addToDevis('Gravier Concassé','85000')">+ Devis</button>
+        </div>
+      </div>
+    </div>
+    <div class="mat-card reveal reveal-delay-1">
+      <div class="mat-img"><div class="mat-img-placeholder">🪟</div></div>
+      <div class="mat-badge">Sur commande</div>
+      <div class="mat-info">
+        <h4>Portes & Fenêtres Alu</h4>
+        <div class="cat">Menuiserie</div>
+        <p>Menuiserie aluminium laqué thermolaqué — simple ou double vitrage, toutes dimensions.</p>
+        <div class="mat-prix">
+          <div><div class="prix">180 000 FCFA</div><div class="unite">/ m² posé</div></div>
+          <button class="btn-petit" onclick="addToDevis('Menuiserie Aluminium','180000')">+ Devis</button>
+        </div>
+      </div>
+    </div>
+    <div class="mat-card reveal reveal-delay-2">
+      <div class="mat-img"><div class="mat-img-placeholder">🎨</div></div>
+      <div class="mat-badge">En stock</div>
+      <div class="mat-info">
+        <h4>Peinture Vinylique</h4>
+        <div class="cat">Finition</div>
+        <p>Peinture intérieure/extérieure vinylique mate — 500 teintes disponibles, haute couvrance.</p>
+        <div class="mat-prix">
+          <div><div class="prix">28 000 FCFA</div><div class="unite">/ seau 15L</div></div>
+          <button class="btn-petit" onclick="addToDevis('Peinture Vinylique 15L','28000')">+ Devis</button>
+        </div>
+      </div>
+    </div>
+    <div class="mat-card reveal reveal-delay-3">
+      <div class="mat-img"><div class="mat-img-placeholder">🏠</div></div>
+      <div class="mat-badge">En stock</div>
+      <div class="mat-info">
+        <h4>Tôle Ondulée Galva</h4>
+        <div class="cat">Toiture</div>
+        <p>Tôle galvanisée 36 µm — épaisseur 0,45 mm. Résistance aux intempéries tropicales.</p>
+        <div class="mat-prix">
+          <div><div class="prix">9 500 FCFA</div><div class="unite">/ bande 3m</div></div>
+          <button class="btn-petit" onclick="addToDevis('Tôle Ondulée Galva','9500')">+ Devis</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DEVIS ══ -->
+<section id="devis">
+  <div class="reveal">
+    <div class="sec-tag">Gratuit & sans engagement</div>
+    <h2 class="sec-titre">Demandez votre <em>Devis</em></h2>
+  </div>
+  <div class="devis-grid" style="margin-top:60px;">
+    <div class="devis-info reveal">
+      <div class="d-item">
+        <div class="d-ico">⚡</div>
+        <div class="d-text"><h4>Réponse rapide</h4><p>Votre devis personnalisé sous 24h ouvrées. Notre équipe analyse votre projet en détail.</p></div>
+      </div>
+      <div class="d-item">
+        <div class="d-ico">💎</div>
+        <div class="d-text"><h4>Prix transparents</h4><p>Tous nos tarifs sont en FCFA TTC, sans frais cachés. Devis détaillé poste par poste.</p></div>
+      </div>
+      <div class="d-item">
+        <div class="d-ico">📍</div>
+        <div class="d-text"><h4>Déplacement gratuit</h4><p>Visite de chantier offerte à Abidjan et dans le grand Abidjan pour tout devis construction.</p></div>
+      </div>
+      <div class="d-item">
+        <div class="d-ico">🤝</div>
+        <div class="d-text"><h4>Accompagnement complet</h4><p>De la conception à la livraison, BBR OCCTA vous guide à chaque étape de votre projet.</p></div>
+      </div>
+    </div>
+    <div class="form-devis reveal reveal-delay-2">
+      <h3>Votre Projet</h3>
+      <div class="sous">Formulaire de devis gratuit</div>
+      <div class="form-row">
+        <div class="form-grp"><label>Prénom & Nom *</label><input type="text" id="d-nom" placeholder="Ex: Kouassi Aya"></div>
+        <div class="form-grp"><label>Téléphone *</label><input type="tel" id="d-tel" placeholder="+225 XX XX XX XX XX"></div>
+      </div>
+      <div class="form-grp"><label>Email</label><input type="email" id="d-email" placeholder="votre@email.com"></div>
+      <div class="form-row">
+        <div class="form-grp">
+          <label>Type de projet *</label>
+          <select id="d-type" onchange="calcDevis()">
+            <option value="">Sélectionner...</option>
+            <option value="villa">Villa / Maison individuelle</option>
+            <option value="immeuble">Immeuble résidentiel</option>
+            <option value="bureau">Bureaux / Commercial</option>
+            <option value="renovation">Rénovation / Réhabilitation</option>
+            <option value="consultation">Consultation BTP</option>
+            <option value="materiaux">Fourniture matériaux</option>
+          </select>
+        </div>
+        <div class="form-grp">
+          <label>Surface estimée (m²)</label>
+          <input type="number" id="d-surface" placeholder="Ex: 150" onkeyup="calcDevis()">
+        </div>
+      </div>
+      <div class="form-grp">
+        <label>Matériaux sélectionnés</label>
+        <input type="text" id="d-mats" placeholder="Ajoutez des matériaux via le catalogue" readonly style="color:var(--or-clair)">
+      </div>
+      <div class="form-grp">
+        <label>Description du projet</label>
+        <textarea id="d-desc" placeholder="Décrivez votre projet : localisation, besoins spécifiques, délai souhaité..."></textarea>
+      </div>
+      <div class="total-devis">
+        <span>Estimation indicative :</span>
+        <strong id="total-display">— FCFA</strong>
+      </div>
+      <button id="btn-devis" onclick="envoyerDevis()">
+        Envoyer ma Demande de Devis →
+      </button>
+      <p style="font-size:11px;color:var(--gris1);margin-top:12px;text-align:center;">
+        Devis gratuit · Sans engagement · Réponse sous 24h
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RÉALISATIONS ══ -->
+<section id="realisations">
+  <div class="reveal">
+    <div class="sec-tag">Notre portfolio</div>
+    <h2 class="sec-titre">Nos <em>Réalisations</em></h2>
+  </div>
+  <div class="real-grid">
+    <div class="real-item grand reveal" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">
+      <div class="real-bg" style="background:linear-gradient(135deg,#1a1a2e,#16213e);align-items:flex-end;justify-content:flex-start;padding:32px;font-size:1px;">
+        <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80" alt="Projet" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.6;">
+      </div>
+      <div class="real-overlay" style="opacity:1;background:linear-gradient(to top,rgba(10,10,10,0.9) 0%,rgba(10,10,10,0.3) 60%,transparent 100%);">
+        <h4>Résidence Les Palmiers</h4>
+        <span>Cocody, Abidjan · Construction neuve · R+5</span>
+      </div>
+    </div>
+    <div class="real-item reveal" style="background:#111;">
+      <div class="real-bg" style="background:linear-gradient(135deg,#2d1b69,#11998e);">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=400&q=80" alt="Projet" style="width:100%;height:100%;object-fit:cover;opacity:0.5;position:absolute;inset:0;">
+      </div>
+      <div class="real-overlay">
+        <h4>Immeuble de Bureaux</h4>
+        <span>Plateau · Consultation BTP</span>
+      </div>
+    </div>
+    <div class="real-item reveal reveal-delay-1" style="background:#111;">
+      <div class="real-bg" style="background:linear-gradient(135deg,#c9a227,#5a3a00);">
+        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=400&q=80" alt="Projet" style="width:100%;height:100%;object-fit:cover;opacity:0.5;position:absolute;inset:0;">
+      </div>
+      <div class="real-overlay">
+        <h4>Villa Premium</h4>
+        <span>Marcory · Finition haut de gamme</span>
+      </div>
+    </div>
+    <div class="real-item reveal" style="background:#111;">
+      <div class="real-bg" style="background:linear-gradient(135deg,#1a3a1a,#2d5016);">
+        <img src="https://images.unsplash.com/photo-1486175060817-5663c86bfb46?w=400&q=80" alt="Projet" style="width:100%;height:100%;object-fit:cover;opacity:0.4;position:absolute;inset:0;">
+      </div>
+      <div class="real-overlay">
+        <h4>Centre Commercial</h4>
+        <span>Yopougon · Gros œuvre</span>
+      </div>
+    </div>
+    <div class="real-item reveal reveal-delay-1" style="background:#111;">
+      <div class="real-bg" style="background:linear-gradient(135deg,#3a1a3a,#5a2d5a);">
+        <img src="https://images.unsplash.com/photo-1493815793585-d94ccbc86df8?w=400&q=80" alt="Projet" style="width:100%;height:100%;object-fit:cover;opacity:0.4;position:absolute;inset:0;">
+      </div>
+      <div class="real-overlay">
+        <h4>Réhabilitation École</h4>
+        <span>Abobo · Rénovation complète</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ POURQUOI NOUS ══ -->
+<section id="pourquoi">
+  <div class="reveal" style="text-align:center;margin-bottom:0;">
+    <div class="sec-tag" style="justify-content:center;">Nos atouts</div>
+    <h2 class="sec-titre" style="text-align:center;">Pourquoi choisir <em>BBR OCCTA</em> ?</h2>
+  </div>
+  <div class="pq-grid">
+    <div class="pq-card reveal"><span class="pq-ico">🏗️</span><h3>Expertise Locale</h3><p>Connaissance approfondie du marché ivoirien, des réglementations locales et des fournisseurs de confiance.</p></div>
+    <div class="pq-card reveal reveal-delay-1"><span class="pq-ico">⏱️</span><h3>Délais Respectés</h3><p>Planification rigoureuse et suivi de chantier quotidien pour garantir la livraison dans les délais convenus.</p></div>
+    <div class="pq-card reveal reveal-delay-2"><span class="pq-ico">💰</span><h3>Prix Compétitifs</h3><p>Devis transparents en FCFA, optimisation des coûts sans compromis sur la qualité des matériaux.</p></div>
+    <div class="pq-card reveal reveal-delay-3"><span class="pq-ico">🌍</span><h3>Réseau International</h3><p>Accès à des investisseurs et partenaires asiatiques et arabes pour les projets d'envergure.</p></div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="reveal">
+    <div class="sec-tag">Parlons de votre projet</div>
+    <h2 class="sec-titre">Nous <em>Contacter</em></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="ci-item">
+        <div class="ci-icon">📍</div>
+        <div class="ci-text"><h4>Adresse</h4><p>Abidjan, Plateau<br>Côte d'Ivoire</p></div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon">📱</div>
+        <div class="ci-text"><h4>Téléphone / WhatsApp</h4><p>+225 00 00 00 00<br>Disponible 7j/7 de 8h à 20h</p></div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon">📧</div>
+        <div class="ci-text"><h4>Email</h4><p>contact@bbroccta.com<br>Réponse sous 24h</p></div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon">🌐</div>
+        <div class="ci-text"><h4>Réseaux sociaux</h4><p>@bbroccta sur Instagram, LinkedIn & Facebook</p></div>
+      </div>
+      <div class="map-placeholder">
+        <span style="font-size:32px;">🗺️</span>
+        <span>Abidjan, Plateau — Côte d'Ivoire</span>
+        <a href="https://maps.google.com" target="_blank" style="color:var(--or);font-size:12px;text-decoration:none;border-bottom:1px solid var(--or);">Voir sur Google Maps →</a>
+      </div>
+    </div>
+    <div class="form-contact reveal reveal-delay-2">
+      <h3>Envoyez-nous un message</h3>
+      <div class="sous">Formulaire de contact</div>
+      <div class="form-row">
+        <div class="form-grp"><label>Nom complet *</label><input type="text" id="c-nom" placeholder="Votre nom"></div>
+        <div class="form-grp"><label>Téléphone *</label><input type="tel" id="c-tel" placeholder="+225 XX XX XX XX XX"></div>
+      </div>
+      <div class="form-grp"><label>Objet</label>
+        <select id="c-objet">
+          <option>Renseignement général</option>
+          <option>Demande de devis</option>
+          <option>Commande matériaux</option>
+          <option>Partenariat / Investissement</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-grp"><label>Message *</label><textarea id="c-msg" placeholder="Votre message..." style="min-height:140px;"></textarea></div>
+      <button class="btn-or" style="width:100%;text-align:center;padding:18px;cursor:pointer;font-size:13px;" onclick="envoyerContact()">
+        Envoyer le Message →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-logo">
+      <div class="nm">BBR OCCTA</div>
+      <div class="sl">Construire · Conseiller · Accompagner</div>
+      <p>Votre partenaire de confiance pour tous vos projets de construction et consultation BTP en Côte d'Ivoire et en Afrique de l'Ouest.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Construction</a></li>
+        <li><a href="#services">Consultation BTP</a></li>
+        <li><a href="#materiaux">Fourniture Matériaux</a></li>
+        <li><a href="#devis">Devis Gratuit</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Entreprise</h4>
+      <ul>
+        <li><a href="#apropos">À Propos</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#pourquoi">Nos Atouts</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">Abidjan, Plateau, CI</a></li>
+        <li><a href="tel:+22500000000">+225 00 00 00 00</a></li>
+        <li><a href="mailto:contact@bbroccta.com">contact@bbroccta.com</a></li>
+        <li><a href="#">@bbroccta</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 <span class="or">BBR OCCTA</span> — Tous droits réservés — Abidjan, Côte d'Ivoire</p>
+    <p>Conçu avec ❤️ pour <span class="or">l'Afrique de demain</span></p>
+  </div>
+</footer>
+
+<!-- ══ AGENT IA ══ -->
+<div id="ia-widget">
+  <div class="ia-window" id="ia-window">
+    <div class="ia-header">
+      <div class="ia-info">
+        <div class="ia-avatar">B</div>
+        <div>
+          <div class="ia-name">BORA — Agent BBR OCCTA</div>
+          <div class="ia-status">En ligne maintenant</div>
+        </div>
+      </div>
+      <button class="ia-close" onclick="toggleIA()">✕</button>
+    </div>
+    <div class="ia-messages" id="ia-messages">
+      <div class="msg bot">
+        <div class="msg-bubble">👋 Bonjour ! Je suis <strong>BORA</strong>, l'assistant virtuel de BBR OCCTA.<br><br>Comment puis-je vous aider aujourd'hui ? Je peux vous renseigner sur nos services, tarifs, matériaux ou vous aider à préparer votre devis.</div>
+        <div class="msg-time">Maintenant</div>
+      </div>
+    </div>
+    <div class="ia-suggestions">
+      <button class="ia-sug" onclick="sendSug(this)">💰 Tarifs</button>
+      <button class="ia-sug" onclick="sendSug(this)">🏗️ Services</button>
+      <button class="ia-sug" onclick="sendSug(this)">📋 Devis</button>
+      <button class="ia-sug" onclick="sendSug(this)">🧱 Matériaux</button>
+      <button class="ia-sug" onclick="sendSug(this)">📞 Contact</button>
+    </div>
+    <div class="ia-input-area">
+      <input class="ia-input" id="ia-input" placeholder="Écrivez votre question..." onkeypress="if(event.key==='Enter')sendMsg()">
+      <button class="ia-send" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+  <button class="ia-btn" onclick="toggleIA()" title="Parler à BORA">
+    <div class="ia-pulse"></div>
+    <span>💬</span>
+    <div class="ia-notif" id="ia-notif">1</div>
+  </button>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast"></div>
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="modal-title">Titre</h3>
+    <div class="sous" id="modal-sous">Sous-titre</div>
+    <p id="modal-body">Corps</p>
+    <button class="btn-or" onclick="closeModal()">Fermer</button>
+  </div>
+</div>
+
+<script>
+// ── CURSEUR ──
+const cur = document.getElementById('cur');
+const curRing = document.getElementById('cur-ring');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    curRing.style.left = e.clientX + 'px';
+    curRing.style.top = e.clientY + 'px';
+  }, 60);
+});
+document.querySelectorAll('a,button,.mat-card,.svc-card,.valeur').forEach(el => {
+  el.addEventListener('mouseenter', () => { curRing.style.width='56px'; curRing.style.height='56px'; curRing.style.opacity='0.8'; });
+  el.addEventListener('mouseleave', () => { curRing.style.width='36px'; curRing.style.height='36px'; curRing.style.opacity='0.5'; });
+});
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ── REVEAL ON SCROLL ──
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ── CALCUL DEVIS ──
+const prixM2 = { villa:350000, immeuble:280000, bureau:320000, renovation:150000, consultation:5000, materiaux:0 };
+function calcDevis() {
+  const type = document.getElementById('d-type').value;
+  const surf = parseFloat(document.getElementById('d-surface').value) || 0;
+  if (!type || !surf) { document.getElementById('total-display').textContent = '— FCFA'; return; }
+  const base = prixM2[type] * surf;
+  const total = base > 0 ? base.toLocaleString('fr-FR') + ' FCFA' : 'Sur devis';
+  document.getElementById('total-display').textContent = total;
+}
+
+// ── AJOUT MATÉRIAUX AU DEVIS ──
+let matsDevis = [];
+function addToDevis(nom, prix) {
+  matsDevis.push(nom);
+  document.getElementById('d-mats').value = matsDevis.join(', ');
+  showToast('✅ ' + nom + ' ajouté au devis !');
+  document.getElementById('ia-window').classList.add('open');
+  document.getElementById('ia-notif').style.display='none';
+  setTimeout(() => addBotMsg('J\'ai vu que vous avez ajouté **' + nom + '** à votre panier. Voulez-vous que je vous aide à compléter votre devis ? 😊'), 600);
+}
+
+// ── ENVOI DEVIS ──
+function envoyerDevis() {
+  const nom = document.getElementById('d-nom').value;
+  const tel = document.getElementById('d-tel').value;
+  const type = document.getElementById('d-type').value;
+  if (!nom || !tel || !type) { showToast('⚠️ Veuillez remplir les champs obligatoires (*)'); return; }
+  openModal('Devis Envoyé avec Succès !', 'BBR OCCTA vous recontacte sous 24h',
+    'Merci ' + nom + ' ! Votre demande de devis a bien été reçue. Notre équipe analysera votre projet et vous contactera au ' + tel + ' dans les prochaines 24 heures ouvrées.\n\nUn email de confirmation vous sera envoyé. En attendant, notre agent BORA reste disponible pour toute question.');
+  setTimeout(() => addBotMsg('🎉 Votre devis a bien été envoyé, **' + nom + '** ! Notre équipe vous contactera sous 24h au ' + tel + '. Y a-t-il autre chose que je puisse faire pour vous ?'), 800);
+}
+
+// ── ENVOI CONTACT ──
+function envoyerContact() {
+  const nom = document.getElementById('c-nom').value;
+  const tel = document.getElementById('c-tel').value;
+  const msg = document.getElementById('c-msg').value;
+  if (!nom || !tel || !msg) { showToast('⚠️ Veuillez remplir les champs obligatoires'); return; }
+  openModal('Message Envoyé !', 'Merci de nous avoir contactés',
+    'Bonjour ' + nom + ' ! Nous avons bien reçu votre message et nous vous répondrons sous 24h au ' + tel + '. L\'équipe BBR OCCTA reste à votre disposition.');
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ── MODAL ──
+function openModal(title, sous, body) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-sous').textContent = sous;
+  document.getElementById('modal-body').textContent = body;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+// ── MENU MOBILE ──
+function toggleMenu() { showToast('📱 Menu — utilisez les liens en haut de page'); }
+
+// ═══════════════════════════════════════
+// ── AGENT IA BORA ──
+// ═══════════════════════════════════════
+let iaOpen = false;
+
+function toggleIA() {
+  iaOpen = !iaOpen;
+  document.getElementById('ia-window').classList.toggle('open', iaOpen);
+  document.getElementById('ia-notif').style.display = 'none';
+}
+
+function addBotMsg(text) {
+  const msgs = document.getElementById('ia-messages');
+  const div = document.createElement('div');
+  div.className = 'msg bot';
+  div.innerHTML = `<div class="msg-bubble">${text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div><div class="msg-time">${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addUserMsg(text) {
+  const msgs = document.getElementById('ia-messages');
+  const div = document.createElement('div');
+  div.className = 'msg user';
+  div.innerHTML = `<div class="msg-bubble">${text}</div><div class="msg-time">${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('ia-messages');
+  const div = document.createElement('div');
+  div.className = 'msg bot'; div.id = 'typing-ind';
+  div.innerHTML = '<div class="ia-typing"><span></span><span></span><span></span></div>';
+  msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight;
+}
+function hideTyping() { const t = document.getElementById('typing-ind'); if(t) t.remove(); }
+
+function sendSug(btn) {
+  const text = btn.textContent.replace(/[💰🏗️📋🧱📞]/g,'').trim();
+  document.getElementById('ia-input').value = text;
+  sendMsg();
+}
+
+async function sendMsg() {
+  const input = document.getElementById('ia-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  addUserMsg(text);
+  showTyping();
+
+  try {
+    const systemPrompt = `Tu es BORA, l'agent virtuel professionnel de BBR OCCTA, une entreprise ivoirienne de construction et consultation BTP basée à Abidjan, Côte d'Ivoire.
+
+ENTREPRISE: BBR OCCTA — Construction, Consultation BTP, Fourniture Matériaux
+SLOGAN: Construire · Conseiller · Accompagner
+CONTACT: +225 00 00 00 00 | contact@bbroccta.com | Abidjan, Plateau
+
+SERVICES ET TARIFS EN FCFA:
+1. Construction: Villas à partir de 350 000 FCFA/m², Immeubles à partir de 280 000 FCFA/m², Bureaux à partir de 320 000 FCFA/m², Rénovation à partir de 150 000 FCFA/m²
+2. Consultation BTP: Études de faisabilité dès 500 000 FCFA, Maîtrise d'œuvre dès 3% du budget projet, Audit technique dès 200 000 FCFA
+3. Matériaux: Ciment 7 500 FCFA/sac 50kg, Fer à béton 35 000 FCFA/barre, Parpaings 350 FCFA/unité, Carrelage 18 000 FCFA/m², Gravier 85 000 FCFA/m³, Peinture 28 000 FCFA/seau 15L, Tôle 9 500 FCFA/bande
+
+DÉLAIS: Devis sous 24h, Visa de chantier offert à Abidjan
+INVESTISSEURS CIBLES: Partenaires asiatiques (Chine, Singapour) et arabes (Golfe, IsDB)
+
+INSTRUCTIONS:
+- Réponds toujours en français, de façon professionnelle mais chaleureuse
+- Donne des prix précis en FCFA quand on te le demande
+- Propose toujours de rediriger vers le formulaire de devis pour les projets
+- Reste concis (max 3-4 phrases par réponse)
+- Utilise des emojis avec modération pour rendre la conversation vivante
+- Si tu ne sais pas quelque chose, propose de contacter l'équipe directement`;
+
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: "user", content: text }]
+      })
+    });
+
+    const data = await response.json();
+    hideTyping();
+    const reply = data.content && data.content[0] ? data.content[0].text : "Je suis désolé, je n'ai pas pu répondre. Contactez-nous au +225 00 00 00 00.";
+    addBotMsg(reply);
+
+  } catch(err) {
+    hideTyping();
+    // Fallback réponses locales si API indisponible
+    const q = text.toLowerCase();
+    let rep = "";
+    if (q.includes('prix') || q.includes('tarif') || q.includes('coût') || q.includes('fcfa')) {
+      rep = "Nos tarifs : 🏠 Villa dès **350 000 FCFA/m²**, 🏢 Immeuble dès **280 000 FCFA/m²**, 🔧 Rénovation dès **150 000 FCFA/m²**. Matériaux : Ciment **7 500 FCFA/sac**, Fer à béton **35 000 FCFA/barre**. Devis gratuit et personnalisé sous 24h !";
+    } else if (q.includes('devis')) {
+      rep = "📋 Votre devis gratuit est disponible directement sur ce site ! Faites défiler vers la section **Devis**, remplissez le formulaire et recevez votre estimation sous 24h. Je peux aussi vous aider à estimer le coût — dites-moi le type de projet et la surface.";
+    } else if (q.includes('matériau') || q.includes('ciment') || q.includes('fer') || q.includes('carrelage')) {
+      rep = "🧱 Nos matériaux disponibles : **Ciment** 7 500 FCFA/sac · **Fer à béton** 35 000 FCFA/barre · **Parpaings** 350 FCFA/unité · **Carrelage** 18 000 FCFA/m² · **Peinture** 28 000 FCFA/seau. Livraison 24h sur Abidjan. Cliquez **+ Devis** sur un produit pour l'ajouter !";
+    } else if (q.includes('contact') || q.includes('téléphone') || q.includes('appel') || q.includes('whatsapp')) {
+      rep = "📱 Contactez-nous : **+225 00 00 00 00** (WhatsApp disponible) ou **contact@bbroccta.com**. Nous sommes disponibles 7j/7 de 8h à 20h. Notre équipe répond sous 24h !";
+    } else if (q.includes('service') || q.includes('construction') || q.includes('consultation')) {
+      rep = "BBR OCCTA propose 3 services : 🏗️ **Construction** (villas, immeubles, bureaux), 📋 **Consultation BTP** (études, maîtrise d'œuvre, audit) et 🧱 **Fourniture de matériaux** avec livraison. Quel service vous intéresse ?";
+    } else if (q.includes('bonjour') || q.includes('salut') || q.includes('bonsoir')) {
+      rep = "Bonjour et bienvenue chez **BBR OCCTA** ! 🌟 Je suis BORA, votre assistant virtuel. Je peux vous renseigner sur nos services, tarifs, matériaux ou vous aider à préparer votre devis. Par quoi puis-je commencer ?";
+    } else {
+      rep = "Merci pour votre question ! Pour vous donner une réponse précise, n'hésitez pas à nous appeler au **+225 00 00 00 00** ou à utiliser notre formulaire de devis gratuit. Nous répondons sous 24h ! 😊";
+    }
+    addBotMsg(rep);
+  }
+}
+
+// Auto-ouvrir BORA après 5 secondes
+setTimeout(() => {
+  if (!iaOpen) {
+    document.getElementById('ia-notif').style.display = 'flex';
+  }
+}, 5000);
+</script>
+</body>
+</html>
